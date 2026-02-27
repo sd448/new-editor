@@ -1,0 +1,753 @@
+@import "tailwindcss";
+
+/* Editor prose styles */
+.tiptap {
+  outline: none;
+  min-height: 100%;
+  padding: 1.5rem;
+}
+
+.tiptap h1 { font-size: 2rem; font-weight: 700; margin: 1rem 0 0.5rem; line-height: 1.2; }
+.tiptap h2 { font-size: 1.5rem; font-weight: 700; margin: 0.875rem 0 0.5rem; line-height: 1.3; }
+.tiptap h3 { font-size: 1.25rem; font-weight: 600; margin: 0.75rem 0 0.5rem; line-height: 1.4; }
+.tiptap h4 { font-size: 1.125rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
+.tiptap h5 { font-size: 1rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
+.tiptap h6 { font-size: 0.875rem; font-weight: 600; margin: 0.75rem 0 0.5rem; color: #475569; }
+
+.tiptap p { margin: 0.5rem 0; line-height: 1.7; color: #1e293b; }
+.tiptap p:first-child { margin-top: 0; }
+
+.tiptap blockquote {
+  border-left: 4px solid #cbd5e1;
+  margin: 1rem 0;
+  padding: 0.5rem 0 0.5rem 1rem;
+  color: #475569;
+  font-style: italic;
+}
+
+.tiptap pre {
+  background: #1e293b;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+.tiptap pre code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.875rem;
+  color: #e2e8f0;
+  background: none;
+  padding: 0;
+}
+.tiptap code {
+  background: #f1f5f9;
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.875em;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  color: #be185d;
+}
+
+.tiptap ul, .tiptap ol {
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+.tiptap li { margin: 0.25rem 0; line-height: 1.7; color: #1e293b; }
+.tiptap ul > li { list-style-type: disc; }
+.tiptap ol > li { list-style-type: decimal; }
+
+/* Task list */
+.tiptap ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+.tiptap ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.tiptap ul[data-type="taskList"] li > label {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+.tiptap ul[data-type="taskList"] li > div {
+  flex: 1;
+}
+.tiptap ul[data-type="taskList"] input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  accent-color: #6366f1;
+}
+
+/* Horizontal rule */
+.tiptap hr {
+  border: none;
+  border-top: 2px solid #e2e8f0;
+  margin: 1.5rem 0;
+}
+
+/* Images */
+.tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 0.5rem 0;
+}
+.tiptap img.ProseMirror-selectednode {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* Tables */
+.tiptap table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+.tiptap th, .tiptap td {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.tiptap th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #374151;
+}
+.tiptap .selectedCell {
+  background: #eff6ff;
+}
+.tiptap .column-resize-handle {
+  background-color: #6366f1;
+  bottom: -2px;
+  pointer-events: none;
+  position: absolute;
+  right: -2px;
+  top: 0;
+  width: 4px;
+}
+.tiptap .tableWrapper {
+  overflow-x: auto;
+}
+.tiptap.resize-cursor {
+  cursor: col-resize;
+}
+
+/* Drop cursor */
+.ProseMirror-dropcursor {
+  border: 2px solid #6366f1;
+}
+
+/* Gapcursor */
+.ProseMirror-gapcursor:after {
+  border-top: 1px solid #6366f1;
+}
+
+/* Highlight */
+.tiptap mark { background-color: #fef08a; border-radius: 0.125rem; }
+
+/* Selection */
+.tiptap ::selection { background: #ddd6fe; }
+
+/* ─── Placeholder ──────────────────────────────────────────────────── */
+.tiptap p.is-empty::before,
+.tiptap h1.is-empty::before,
+.tiptap h2.is-empty::before,
+.tiptap h3.is-empty::before,
+.tiptap h4.is-empty::before,
+.tiptap h5.is-empty::before,
+.tiptap h6.is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #cbd5e1;
+  pointer-events: none;
+  height: 0;
+}
+
+/* ─── Block Handle (Notion-style) ───────────────────────────────────── */
+.block-handle {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.block-handle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 24px;
+  border-radius: 4px;
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.1s, color 0.1s;
+}
+.block-handle-btn:hover {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+.block-handle-grip {
+  cursor: grab;
+}
+.block-handle-grip:active {
+  cursor: grabbing;
+}
+
+/* ─── Block Action Menu ─────────────────────────────────────────────── */
+.block-action-menu {
+  min-width: 200px;
+  max-height: 380px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  padding: 4px;
+}
+.block-action-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #334155;
+  font-size: 13px;
+  text-align: left;
+  transition: background-color 0.1s;
+}
+.block-action-item:hover {
+  background: #f1f5f9;
+}
+.block-action-item--danger:hover {
+  background: #fef2f2;
+  color: #dc2626;
+}
+.block-action-item--active {
+  color: #4f46e5;
+  font-weight: 500;
+}
+.block-action-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 4px 0;
+}
+.block-action-label {
+  padding: 4px 10px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Bubble Menu ───────────────────────────────────────────────────── */
+.bubble-menu {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18), 0 1px 4px rgba(0,0,0,0.12);
+}
+.bubble-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.1s, color 0.1s;
+}
+.bubble-btn:hover {
+  background: #334155;
+  color: #f1f5f9;
+}
+.bubble-btn--active {
+  background: #4f46e5;
+  color: #fff;
+}
+.bubble-btn--active:hover {
+  background: #4338ca;
+}
+
+/* ─── Slash Command Menu ────────────────────────────────────────────── */
+.slash-menu {
+  min-width: 240px;
+  max-height: 320px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+  padding: 4px;
+}
+.slash-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+.slash-menu-item:hover,
+.slash-menu-item--active {
+  background: #f1f5f9;
+}
+.slash-menu-item__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  flex-shrink: 0;
+}
+.slash-menu-item__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e293b;
+  flex-shrink: 0;
+}
+.slash-menu-item__desc {
+  font-size: 11px;
+  color: #94a3b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Block style attributes ────────────────────────────────────────── */
+/*
+  When a block has data-bg (background) or data-border (box-shadow border),
+  add comfortable inner padding so text doesn't press against the styled edge.
+  List blocks preserve extra left padding for the bullet/number markers.
+*/
+.tiptap p[data-bg],          .tiptap p[data-border],
+.tiptap h1[data-bg],         .tiptap h1[data-border],
+.tiptap h2[data-bg],         .tiptap h2[data-border],
+.tiptap h3[data-bg],         .tiptap h3[data-border],
+.tiptap h4[data-bg],         .tiptap h4[data-border],
+.tiptap h5[data-bg],         .tiptap h5[data-border],
+.tiptap h6[data-bg],         .tiptap h6[data-border],
+.tiptap blockquote[data-bg], .tiptap blockquote[data-border],
+.tiptap pre[data-bg],        .tiptap pre[data-border] {
+  padding: 0.5rem 0.875rem;
+}
+
+.tiptap ul[data-bg], .tiptap ul[data-border],
+.tiptap ol[data-bg], .tiptap ol[data-border] {
+  padding-top:    0.5rem;
+  padding-right:  0.875rem;
+  padding-bottom: 0.5rem;
+  padding-left:   2.5rem; /* preserve space for list markers */
+}
+
+/* ─── Two-Column Layout ─────────────────────────────────────────────── */
+.layout-two-column {
+  margin: 0.75rem 0;
+  border-radius: 6px;
+}
+/*
+  Tiptap inserts a [data-node-view-content-react] wrapper between our
+  NodeViewContent and the actual LayoutColumn node views.
+  We target it to apply the flex layout and use the --col-gap CSS variable
+  set on the NodeViewWrapper.
+*/
+.layout-two-column [data-node-view-content-react] {
+  display: flex !important;
+  gap: var(--col-gap, 12px);
+  min-height: 60px;
+}
+/* Make the react-renderer wrappers (direct children) stretch as flex items */
+.layout-two-column [data-node-view-content-react] > div {
+  flex: 1;
+  min-width: 0;
+}
+/* Default: blocks fill the full column width — no border, no padding */
+.layout-column {
+  min-width: 0;
+  width: 100%;
+  min-height: 40px;
+  border-radius: 6px;
+}
+/* ── Empty-state placeholder for ALL layout containers ──
+   Each NodeView sets data-empty when its only child is a blank paragraph.
+   CSS shows a centred "Drop a block here" hint that vanishes once
+   real content is present. */
+.layout-column[data-empty],
+.accordion-body[data-empty],
+.flip-card-side[data-empty],
+.carousel-slide[data-empty] {
+  position: relative;
+  min-height: 60px;
+}
+.layout-column[data-empty] {
+  border: 1px dashed #cbd5e1;
+}
+.layout-column[data-empty]::after,
+.accordion-body[data-empty]::after,
+.flip-card-side[data-empty]::after,
+.carousel-slide[data-empty]::after {
+  content: 'Drop a block here';
+  color: #94a3b8;
+  font-size: 0.75rem;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Accordion ─────────────────────────────────────────────────────── */
+.accordion-node {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+.accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  user-select: none;
+}
+.accordion-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #64748b;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background-color 0.1s;
+}
+.accordion-toggle:hover {
+  background: #e2e8f0;
+}
+.accordion-title-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  min-width: 0;
+}
+.accordion-body {
+  padding: 8px 10px;
+}
+.accordion-body[data-hidden="true"] {
+  display: none;
+}
+
+/* ─── Flip Card ─────────────────────────────────────────────────────── */
+.flip-card-node {
+  border-radius: 14px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 14px rgba(0,0,0,0.04);
+}
+
+.flip-card-inner {
+  position: relative;
+}
+
+.flip-card-side {
+  padding: 14px 16px;
+}
+
+/* CSS-driven visibility: hide the inactive face */
+.flip-card-node[data-active-face="front"] .flip-card-side[data-face="back"],
+.flip-card-node[data-active-face="back"]  .flip-card-side[data-face="front"] {
+  display: none;
+}
+
+/* ── Simulated 3D flip animation ── */
+.flip-card-node[data-flip="out"] .flip-card-inner {
+  animation: flip-out 0.3s ease-in forwards;
+}
+.flip-card-node[data-flip="in"] .flip-card-inner {
+  animation: flip-in 0.3s ease-out forwards;
+}
+@keyframes flip-out {
+  from { transform: perspective(1200px) rotateY(0deg); }
+  to   { transform: perspective(1200px) rotateY(90deg); }
+}
+@keyframes flip-in {
+  from { transform: perspective(1200px) rotateY(-90deg); }
+  to   { transform: perspective(1200px) rotateY(0deg); }
+}
+
+/* ── Empty-state overrides for flip card sides ── */
+.flip-card-side[data-empty][data-face="front"]::after {
+  content: 'Front side is empty \2014  drop a block here';
+}
+.flip-card-side[data-empty][data-face="back"]::after {
+  content: 'Back side is empty \2014  drop a block here';
+}
+
+/* ── Face indicator dots ── */
+.flip-card-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 0 10px;
+  user-select: none;
+}
+.flip-card-dot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  padding: 3px 8px;
+  border-radius: 999px;
+  transition: color 0.15s, background-color 0.15s;
+}
+.flip-card-dot:hover {
+  color: #64748b;
+  background: #f1f5f9;
+}
+.flip-card-dot-circle {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: background-color 0.15s;
+}
+.flip-card-dot--active {
+  color: #4f46e5;
+  background: #eef2ff;
+}
+.flip-card-dot--active:hover {
+  color: #4338ca;
+  background: #e0e7ff;
+}
+.flip-card-dot--active .flip-card-dot-circle {
+  background: #6366f1;
+}
+
+/* ─── Carousel (card-based) ─────────────────────────────────────────── */
+.carousel-node {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin: 0.5rem 0;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+/* ── Card navigation strip ── */
+.carousel-strip {
+  padding: 10px 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;          /* Firefox */
+}
+.carousel-strip::-webkit-scrollbar {
+  display: none;                   /* Chrome / Safari */
+}
+.carousel-strip-inner {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Individual card chip */
+.carousel-card-chip {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+  user-select: none;
+}
+.carousel-card-chip:hover {
+  border-color: #a5b4fc;
+  background: #eef2ff;
+}
+.carousel-card-chip--active {
+  border-color: #6366f1;
+  background: white;
+  box-shadow: 0 1px 4px rgba(99, 102, 241, 0.18);
+}
+.carousel-card-chip--active:hover {
+  border-color: #6366f1;
+  background: white;
+}
+.carousel-card-chip-num {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #94a3b8;
+  line-height: 1;
+}
+.carousel-card-chip--active .carousel-card-chip-num {
+  color: #4f46e5;
+}
+
+/* Remove button (revealed on hover) */
+.carousel-card-chip-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: white;
+  border: 1.5px solid #f8fafc;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  line-height: 0;
+}
+.carousel-card-chip:hover .carousel-card-chip-remove {
+  display: flex;
+}
+
+/* Add card button */
+.carousel-add-card {
+  flex-shrink: 0;
+  width: 44px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1.5px dashed #cbd5e1;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+  padding: 0;
+}
+.carousel-add-card:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+  background: #eef2ff;
+}
+
+/* ── Slide viewport ── */
+.carousel-scroll {
+  /* 'clip' (not 'hidden') prevents ProseMirror scrollIntoView from
+     fighting with our transform-based navigation */
+  overflow: clip;
+  margin: 10px 12px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: white;
+}
+/* NodeViewContent wrapper (contentDOM) */
+.carousel-slides {
+  /* Tiptap overrides display; real flex target is [data-node-view-content-react] */
+}
+/* Tiptap internal wrapper — flex row for the slide strip */
+.carousel-node [data-node-view-content-react] {
+  display: flex !important;
+  transition: transform 0.3s ease;
+}
+/* Each react-renderer wrapper around a carouselSlide must not shrink */
+.carousel-node [data-node-view-content-react] > div {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 100%;
+}
+.carousel-slide {
+  width: 100%;
+  padding: 12px 14px;
+  box-sizing: border-box;
+}
+
+/* ─── Palette-Drag Drop Indicators ─────────────────────────────────── */
+
+/*
+  While a block is being dragged from the palette, data-palette-drag is set
+  on the .tiptap editor element.  We use it to subtly outline every visible
+  container slot so the user knows where blocks can land.
+*/
+.tiptap[data-palette-drag] .layout-column,
+.tiptap[data-palette-drag] .accordion-body,
+.tiptap[data-palette-drag] .flip-card-side,
+.tiptap[data-palette-drag] .carousel-slide {
+  outline: 1.5px dashed #c7d2fe;
+  outline-offset: -1.5px;
+  border-radius: 6px;
+  transition: outline-color 0.15s, background-color 0.15s;
+}
+
+/* Override the empty-column gray dashed border during drag — the outline
+   already communicates "drop here", so the gray border is redundant. */
+.tiptap[data-palette-drag] .layout-column[data-empty] {
+  border-color: transparent;
+}
+
+/* Brighten placeholder text in all empty containers during drag */
+.tiptap[data-palette-drag] .layout-column[data-empty]::after,
+.tiptap[data-palette-drag] .accordion-body[data-empty]::after,
+.tiptap[data-palette-drag] .flip-card-side[data-empty]::after,
+.tiptap[data-palette-drag] .carousel-slide[data-empty]::after {
+  color: #818cf8;
+}
+
+/* Active drop target — the container currently under the cursor */
+[data-drop-target] {
+  outline: 2px dashed #818cf8 !important;
+  outline-offset: -2px !important;
+  background-color: rgba(99, 102, 241, 0.06);
+  border-radius: 6px;
+}
+
+/* ─── hljs syntax colors (basic) ───────────────────────────────────── */
+/* hljs syntax colors (basic) */
+.hljs-comment, .hljs-quote { color: #94a3b8; }
+.hljs-keyword, .hljs-selector-tag, .hljs-addition { color: #a78bfa; }
+.hljs-number, .hljs-string, .hljs-meta .hljs-meta-string, .hljs-literal, .hljs-doctag, .hljs-regexp { color: #34d399; }
+.hljs-title, .hljs-section, .hljs-name, .hljs-selector-id, .hljs-selector-class { color: #60a5fa; }
+.hljs-attribute, .hljs-attr, .hljs-variable, .hljs-template-variable, .hljs-class .hljs-title, .hljs-type { color: #f9a8d4; }
+.hljs-symbol, .hljs-bullet, .hljs-subst, .hljs-meta, .hljs-meta .hljs-keyword, .hljs-selector-attr, .hljs-selector-pseudo, .hljs-link { color: #fbbf24; }
+.hljs-built_in, .hljs-deletion { color: #f87171; }
